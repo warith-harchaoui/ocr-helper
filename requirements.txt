@@ -15,6 +15,7 @@
 os-helper>=4.2,<5
 # --- Core runtime ---------------------------------------------------------
 click>=8.1,<9        # the CLI is click-built and not optional
-kreuzberg>=4.9,<5    # text layer + classic PaddleOCR; brings pypdfium2
+kreuzberg>=4.9,<5    # text layer + classic PaddleOCR
+pypdfium2>=4.30,<6   # count, cut and render PDF pages (not brought by kreuzberg 4)
 httpx>=0.27,<1       # Nemotron Parse (vLLM) and Mistral OCR are plain HTTP
 Pillow>=10

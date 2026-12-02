@@ -32,8 +32,11 @@ dependencies = [
     # The CLI is a core surface, so click is a core dependency.
     "click>=8.1,<9",
     # The text layer of a PDF, and the classic-OCR last resort (PaddleOCR
-    # through ONNX Runtime). Brings pypdfium2, used to count, cut and render pages.
+    # through ONNX Runtime).
     "kreuzberg>=4.9,<5",
+    # Counts, cuts and renders PDF pages. Kreuzberg 4 is Rust and does not
+    # bring it, so it is declared here.
+    "pypdfium2>=4.30,<6",
     # Nemotron Parse's vLLM server and Mistral OCR are both plain HTTP.
     "httpx>=0.27,<1",
     "Pillow>=10",
