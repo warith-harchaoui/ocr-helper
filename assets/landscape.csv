@@ -1,0 +1,11 @@
+Document OCR,Runs locally,Text-layer PDFs,Scans / layout / tables,Picks the engine per machine,Works without a GPU,Light setup,Follows the state of the art,AI-pipeline ergonomics
+ocr-helper,5,5,4,5,4,3,5,5
+Kreuzberg,5,5,3,1,5,5,3,4
+PaddleOCR-VL,5,2,4,1,2,3,4,3
+Nemotron Parse,4,2,4,1,1,2,4,3
+Mistral OCR (API),1,4,4,1,5,5,4,4
+Docling,5,4,4,2,3,3,3,4
+Marker,5,4,4,2,3,3,3,3
+MinerU,5,4,4,2,3,2,4,3
+olmOCR,4,3,4,1,1,2,4,3
+Tesseract,5,1,2,1,5,4,1,2

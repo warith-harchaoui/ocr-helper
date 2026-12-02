@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # Super-light gate: one Python; heavy/full testing runs locally pre-push.
+        python-version: ["3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      # No model is downloaded and no network is touched: the unit suite runs
+      # the chain on fake engines and the HTTP engines on mock transports.
+      - name: Install package + dev extras
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run unit tests (integration skipped by marker)
+        run: pytest -v
+
+  lint:
+    name: ruff
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # No continue-on-error: per the coding standard (rule 15) a PEP 8 / lint
+    # violation must BLOCK merging, exactly like a failing test. Both the
+    # lint check and the format check have to exit 0 for this job to pass.
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ruff
+        # Pinned: an unpinned install let ruff 0.16 make Markdown code-fence
+        # formatting the default, silently breaking format-check on doc examples.
+        # Bump this deliberately, not by surprise.
+        run: pip install "ruff==0.15.21"
+      # `.` rather than a hand-written file list, so this gate and the
+      # `ruff check .` of the pre-push hook read the SAME scope out of
+      # pyproject.toml.
+      - name: Run ruff check
+        run: ruff check .
+      - name: Run ruff format check
+        run: ruff format --check .
+
+  floor:
+    name: Floor (py3.10 installs and imports)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # `requires-python = ">=3.10"` is a promise to anyone running `pip install`:
+    # on 3.10 this package installs and imports. Install and import,
+    # deliberately not the test suite.
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+          cache: pip
+      - run: pip install .
+      - run: python -c "import ocr_helper"

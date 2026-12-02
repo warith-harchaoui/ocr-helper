@@ -1,0 +1,123 @@
+# fr catalogue for ocr-helper.
+#
+# msgid is the English source string as it appears in the code, so a
+# reworded source needs its entry reworded too — os_helper.Catalog.problems
+# reports the mismatch rather than letting the page half-revert to English.
+msgid ""
+msgstr ""
+"Project-Id-Version: ocr-helper\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "A PDF that carries its own text is read directly, without OCR."
+msgstr "Un PDF qui porte son texte est lu directement, sans OCR."
+
+msgid "A scan goes through, in order:"
+msgstr "Un scan passe, dans l'ordre, par :"
+
+msgid "Accelerator: {vendor}"
+msgstr "Accélérateur : {vendor}"
+
+msgid "Allow Mistral OCR (the document leaves this machine)"
+msgstr "Autoriser Mistral OCR (le document quitte cette machine)"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Could not reach the server: {error}"
+msgstr "Serveur injoignable : {error}"
+
+msgid "Document"
+msgstr "Document"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Drop a PDF, PNG or JPEG here"
+msgstr "Déposez ici un PDF, un PNG ou un JPEG"
+
+msgid "Engines tried"
+msgstr "Moteurs essayés"
+
+msgid "Follow the hardware"
+msgstr "Selon le matériel"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Local reader"
+msgstr "Lecteur local"
+
+msgid "Local reader: {engine} (up to {pages} pages)"
+msgstr "Lecteur local : {engine} (jusqu'à {pages} pages)"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Markdown copied."
+msgstr "Markdown copié."
+
+msgid "Markdown source"
+msgstr "Source Markdown"
+
+msgid "No engine could read this document."
+msgstr "Aucun moteur n'a pu lire ce document."
+
+msgid "No local reader on this machine"
+msgstr "Pas de lecteur local sur cette machine"
+
+msgid "None"
+msgstr "Aucun"
+
+msgid "Nothing chosen yet."
+msgstr "Aucun fichier choisi pour l'instant."
+
+msgid "OCR Helper — Reading Desk"
+msgstr "OCR Helper — Pupitre de lecture"
+
+msgid "Only the first {read} pages were read."
+msgstr "Seules les {read} premières pages ont été lues."
+
+msgid "Page cap"
+msgstr "Plafond de pages"
+
+msgid "Pick a PDF, PNG or JPEG first."
+msgstr "Choisissez d'abord un PDF, un PNG ou un JPEG."
+
+msgid "Read"
+msgstr "Lire"
+
+msgid "Read a PDF or a picture into Markdown with the best OCR this machine has."
+msgstr "Lire un PDF ou une image en Markdown, avec le meilleur OCR de cette machine."
+
+msgid "Reading failed: {error}"
+msgstr "Échec de la lecture : {error}"
+
+msgid "Reading… {seconds} s"
+msgstr "Lecture… {seconds} s"
+
+msgid "Rendered"
+msgstr "Rendu"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "This machine"
+msgstr "Cette machine"
+
+msgid "all"
+msgstr "toutes"
+
+msgid "or click to choose a file"
+msgstr "ou cliquez pour choisir un fichier"
+
+msgid "read it"
+msgstr "l'a lu"
+
+msgid "stepped aside"
+msgstr "s'est effacé"
+
+msgid "{read}/{pages} page(s) read by {engine} in {seconds} s"
+msgstr "{read}/{pages} page(s) lue(s) par {engine} en {seconds} s"

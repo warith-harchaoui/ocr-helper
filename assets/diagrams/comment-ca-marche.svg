@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 432" width="1300" height="432" role="img" aria-labelledby="cm-title cm-desc" font-family="Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="cm-title">Comment marche ocr-helper : un PDF ou une image en entrée, la couche texte puis le lecteur propre à la machine, du Markdown en sortie</title>
+  <desc id="cm-desc">Une planche de gauche à droite. En entrée : un PDF, un PNG ou un JPEG, en chemin ou en octets. Le travail, en trois étapes numérotées : Kreuzberg lit le texte que porte déjà un PDF, sans OCR ; un scan part vers le lecteur local adapté au matériel, Nemotron Parse sur GPU NVIDIA ou PaddleOCR-VL sur Apple Silicon ; le PaddleOCR classique de Kreuzberg clôt la chaîne sur n'importe quel processeur. En sortie : du Markdown, et le nom du moteur qui l'a lu. Dessous, le cœur, atteint par quatre surfaces : une API Python, une CLI click, un serveur FastAPI avec ses outils MCP et son interface, et un skill d'agent. La légende dit qu'un PDF texte s'arrête à l'étape 1 et que Mistral OCR ne s'ajoute que sur demande.</desc>
+  <style>
+    .panel      { fill: #ffffff; stroke: #d6d6d6; stroke-width: 1.5; }
+    .panel-label{ fill: #6b6b6b; font-size: 13px; font-weight: 600; letter-spacing: .08em; }
+    .io         { fill: #F8F8F8; stroke: #9a9a9a; stroke-width: 1.5; }
+    .stage      { fill: #FFF4E0; stroke: #FF9500; stroke-width: 1.5; }
+    .core       { fill: #007AFF; stroke: #0062CC; stroke-width: 1.5; }
+    .surface    { fill: #EAF3FF; stroke: #007AFF; stroke-width: 1.5; }
+    .n-title    { font-size: 15px; font-weight: 600; fill: #111111; }
+    .n-sub      { font-size: 12px; fill: #5a5a5a; }
+    .on-dark    { fill: #ffffff; font-size: 15px; font-weight: 600; }
+    .on-dark-sub{ fill: #d8e8ff; font-size: 12px; }
+    .flow       { fill: none; stroke: #9a9a9a; stroke-width: 2; }
+    .tie        { fill: none; stroke: #007AFF; stroke-width: 1.5; }
+    .caption    { font-size: 12.5px; fill: #5a5a5a; font-style: italic; }
+    .step       { font-size: 11px; font-weight: 700; fill: #B26A00;
+                  font-family: 'Roboto Mono', ui-monospace, monospace; }
+    .surf-label { font-size: 13px; font-weight: 600; fill: #0062CC; }
+
+    @media (prefers-color-scheme: dark) {
+      .panel      { fill: #1b1b1d; stroke: #3a3a3d; }
+      .panel-label{ fill: #a0a0a6; }
+      .io         { fill: #2a2a2e; stroke: #6f6f76; }
+      .stage      { fill: #3a2d12; stroke: #FF9500; }
+      .surface    { fill: #10243d; stroke: #4da2ff; }
+      .n-title    { fill: #f2f2f4; }
+      .n-sub      { fill: #b4b4ba; }
+      .flow       { stroke: #7a7a82; }
+      .tie        { stroke: #4da2ff; }
+      .caption    { fill: #a0a0a6; }
+      .step       { fill: #FFCC00; }
+      .surf-label { fill: #4da2ff; }
+    }
+  </style>
+  <defs><marker id="cm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a9a9a"/></marker></defs>
+  <text class="panel-label" x="28" y="40">ENTRÉE</text>
+  <rect class="io" x="28" y="87" width="155" height="78" rx="10"/>
+  <text class="n-title" x="105" y="120" text-anchor="middle">PDF ou image</text>
+  <text class="n-sub" x="105" y="139" text-anchor="middle">chemin ou octets</text>
+  <path class="flow" d="M189 126 H205" marker-end="url(#cm-arrow)"/>
+  <rect class="panel" x="209" y="54" width="850" height="144" rx="12"/>
+  <text class="panel-label" x="229" y="76">CE QUE ÇA FAIT</text>
+  <rect class="stage" x="229" y="94" width="200" height="78" rx="10"/>
+  <text class="n-title" x="329" y="127" text-anchor="middle">couche texte</text>
+  <text class="n-sub" x="329" y="146" text-anchor="middle">Kreuzberg, sans OCR</text>
+  <text class="step" x="240" y="110">1</text>
+  <path class="flow" d="M433 133 H449" marker-end="url(#cm-arrow)"/>
+  <rect class="stage" x="455" y="94" width="320" height="78" rx="10"/>
+  <text class="n-title" x="615" y="127" text-anchor="middle">le lecteur de la machine</text>
+  <text class="n-sub" x="615" y="146" text-anchor="middle">Nemotron Parse (NVIDIA) · PaddleOCR-VL (Mac)</text>
+  <text class="step" x="466" y="110">2</text>
+  <path class="flow" d="M779 133 H795" marker-end="url(#cm-arrow)"/>
+  <rect class="stage" x="801" y="94" width="238" height="78" rx="10"/>
+  <text class="n-title" x="920" y="127" text-anchor="middle">OCR classique</text>
+  <text class="n-sub" x="920" y="146" text-anchor="middle">PaddleOCR de Kreuzberg, tout CPU</text>
+  <text class="step" x="812" y="110">3</text>
+  <path class="flow" d="M1064 126 H1080" marker-end="url(#cm-arrow)"/>
+  <text class="panel-label" x="1084" y="40">SORTIE</text>
+  <rect class="io" x="1084" y="87" width="191" height="78" rx="10"/>
+  <text class="n-title" x="1180" y="120" text-anchor="middle">Markdown</text>
+  <text class="n-sub" x="1180" y="139" text-anchor="middle">+ le moteur qui a lu</text>
+  <rect class="core" x="434" y="232" width="431" height="54" rx="10"/>
+  <text class="on-dark" x="650" y="253" text-anchor="middle">un seul appel : read_document</text>
+  <text class="on-dark-sub" x="650" y="272" text-anchor="middle">os-helper dessous : gpu_vendor() choisit le lecteur</text>
+  <path class="tie" d="M650 286 V314 H386 V332"/>
+  <path class="tie" d="M650 314 H914 V332"/>
+  <path class="tie" d="M386 314 V332"/>
+  <rect class="surface" x="311" y="332" width="150" height="46" rx="9"/>
+  <text class="surf-label" x="386" y="360" text-anchor="middle">API Python</text>
+  <path class="tie" d="M562 314 V332"/>
+  <rect class="surface" x="487" y="332" width="150" height="46" rx="9"/>
+  <text class="surf-label" x="562" y="360" text-anchor="middle">CLI (click)</text>
+  <path class="tie" d="M738 314 V332"/>
+  <rect class="surface" x="663" y="332" width="150" height="46" rx="9"/>
+  <text class="surf-label" x="738" y="360" text-anchor="middle">FastAPI + MCP + GUI</text>
+  <path class="tie" d="M914 314 V332"/>
+  <rect class="surface" x="839" y="332" width="150" height="46" rx="9"/>
+  <text class="surf-label" x="914" y="360" text-anchor="middle">skill d'agent</text>
+  <text class="caption" x="650" y="412" text-anchor="middle">Un PDF qui porte son texte s'arrête à 1. Chaque étape s'efface si elle ne peut pas lire. Mistral OCR ne s'insère entre 2 et 3 qu'avec cloud=True.</text>
+</svg>

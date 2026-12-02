@@ -1,0 +1,122 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ocr-helper"
+version = "0.1.0"
+description = "OCR Helper — read a PDF or a picture into Markdown with the best OCR this machine has, exposed as library, CLI, FastAPI HTTP surface, MCP and GUI. Kreuzberg's text layer first; for a scan, Nemotron Parse on an NVIDIA GPU, PaddleOCR-VL on Apple Silicon, classic PaddleOCR anywhere, Mistral OCR only on request."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "BSD-3-Clause"}
+authors = [
+    {name = "Warith HARCHAOUI", email = "warithmetics@deraison.ai"},
+]
+keywords = ["ocr", "pdf", "markdown", "document-parsing", "kreuzberg", "paddleocr", "nemotron", "vlm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    # gpu_vendor() decides the local reader; Catalog translates the GUI.
+    "os-helper>=4.2,<5",
+    # The CLI is a core surface, so click is a core dependency.
+    "click>=8.1,<9",
+    # The text layer of a PDF, and the classic-OCR last resort (PaddleOCR
+    # through ONNX Runtime). Brings pypdfium2, used to count, cut and render pages.
+    "kreuzberg>=4.9,<5",
+    # Nemotron Parse's vLLM server and Mistral OCR are both plain HTTP.
+    "httpx>=0.27,<1",
+    "Pillow>=10",
+]
+
+[project.optional-dependencies]
+# The Apple Silicon reader, in process. Heavy (PaddlePaddle), hence optional.
+paddleocr-vl = ["paddleocr[doc-parser]>=3.7", "paddlepaddle>=3.2.1"]
+# FastAPI HTTP surface (ocr_helper.api) and the GUI it serves. uvicorn +
+# python-multipart so multipart file uploads work out of the box.
+api = [
+    "fastapi>=0.111,<1",
+    "uvicorn>=0.30,<1",
+    "python-multipart>=0.0.9,<1",
+]
+# MCP surface (ocr_helper.mcp) — exposes the SAME FastAPI app from `[api]`
+# as MCP tools via fastapi-mcp; needs the api extra's runtime deps too.
+mcp = [
+    "ocr-helper[api]",
+    "fastapi-mcp>=0.3,<1",
+    # Cap the MCP SDK below 2.0: fastapi-mcp 0.4.0 declares only `mcp>=1.12`
+    # (no upper bound), but mcp 2.0.0 changed the low-level `Server.__init__`
+    # signature and breaks fastapi-mcp at import.
+    "mcp>=1.12,<2",
+]
+# `dev` keeps the bar low for CI — pytest + the HTTP stack (for FastAPI
+# TestClient) + fastapi-mcp (so the MCP surface is exercised on every push).
+# click and httpx are NOT listed here: they are core dependencies, so naming
+# them again would only let the pins drift. To run the integration suite with
+# the Apple Silicon reader, install with `pip install -e .[dev,paddleocr-vl]`.
+dev = [
+    "pytest>=8", "pytest-timeout>=2.3",
+    "fastapi>=0.111,<1",
+    "python-multipart>=0.0.9,<1",
+    "fastapi-mcp>=0.3,<1",
+    "mcp>=1.12,<2",
+]
+
+[project.scripts]
+# The command line. One implementation, in click.
+ocr-helper = "ocr_helper.cli:main"
+# MCP server — install with [mcp] extra.
+ocr-helper-mcp = "ocr_helper.mcp:main"
+
+[project.urls]
+Homepage = "https://github.com/warith-harchaoui/ocr-helper"
+Issues = "https://github.com/warith-harchaoui/ocr-helper/issues"
+
+[tool.setuptools.packages.find]
+include = ["ocr_helper*"]
+exclude = ["tests*", "assets*"]
+
+# setuptools ships `.py` files on its own; anything else needs declaring here,
+# and the patterns resolve relative to a PACKAGE directory, never to the repo
+# root.
+[tool.setuptools.package-data]
+"ocr_helper" = ["locales/*/LC_MESSAGES/*.po", "locales/*/LC_MESSAGES/*.mo"]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: tests that run a real OCR engine (Kreuzberg, PaddleOCR-VL; weights download on first use; skipped by default)",
+]
+# The docstring Examples run as tests too, so every ">>>" in the code stays true.
+addopts = "-m 'not integration' --doctest-modules"
+testpaths = ["tests", "ocr_helper"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# `tests` is NOT excluded: CI lints it, so excluding it here would make
+# `ruff check .` — what the pre-push hook and developers run — greener
+# than the gate.
+extend-exclude = ["assets"]
+
+[tool.ruff.lint]
+# Conservative starter set: pyflakes (F), pycodestyle errors (E), warnings (W),
+# isort (I), bugbear (B), comprehensions (C4), pyupgrade (UP), simplify (SIM).
+select = ["E", "F", "W", "I", "B", "C4", "UP", "SIM"]
+ignore = [
+    "E501",  # line-too-long — handled by formatter / context-dependent
+    "B008",  # function call in argument default — too noisy for our style
+    "SIM108",  # ternary preferred over if/else — sometimes hurts readability
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]  # assert False in pytest is fine

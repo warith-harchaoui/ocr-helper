@@ -1,0 +1,20 @@
+# ocr-helper — pip requirements (portable, no `file://` deps).
+#
+# For a plain install:
+#     pip install -r requirements.txt
+#     pip install -e .           # ocr-helper itself (editable) or `pip install .`
+#
+# Optional surfaces live behind extras (not pulled by this file):
+#     pip install '.[api]'            # FastAPI HTTP surface + GUI (ocr_helper.api)
+#     pip install '.[api,mcp]'        # + MCP server (ocr_helper.mcp)
+#     pip install '.[paddleocr-vl]'   # the Apple Silicon reader, in process
+#
+# Mirrors pyproject.toml's [project] dependencies; a test holds the two together.
+
+# --- Suite dependency -----------------------------------------------------
+os-helper>=4.2,<5
+# --- Core runtime ---------------------------------------------------------
+click>=8.1,<9        # the CLI is click-built and not optional
+kreuzberg>=4.9,<5    # text layer + classic PaddleOCR; brings pypdfium2
+httpx>=0.27,<1       # Nemotron Parse (vLLM) and Mistral OCR are plain HTTP
+Pillow>=10
