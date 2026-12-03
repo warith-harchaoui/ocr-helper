@@ -841,6 +841,37 @@ MISTRAL_OCR_URL = "https://api.mistral.ai/v1/ocr"
 MISTRAL_OCR_DEFAULT_MODEL = "mistral-ocr-latest"
 
 
+def mistral_ocr_url() -> str:
+    """Where the OCR request goes: ``MISTRAL_OCR_URL``, else ``MISTRAL_API_URL`` + ``/v1/ocr``, else the default.
+
+    A caller that must keep documents in a region (Mistral's EU endpoint,
+    ``https://api.eu.mistral.ai``) sets one of the two variables; ``MISTRAL_API_URL``
+    is the base other Mistral clients already read, with or without ``/v1``.
+
+    Returns
+    -------
+    str
+        The full URL of the OCR endpoint.
+
+    Examples
+    --------
+    >>> import os
+    >>> os.environ.pop("MISTRAL_OCR_URL", None) is None or True
+    True
+    >>> os.environ["MISTRAL_API_URL"] = "https://api.eu.mistral.ai/v1/"
+    >>> mistral_ocr_url()
+    'https://api.eu.mistral.ai/v1/ocr'
+    >>> del os.environ["MISTRAL_API_URL"]
+    """
+    explicit = os.environ.get("MISTRAL_OCR_URL", "").strip()
+    if explicit:
+        return explicit
+    base = os.environ.get("MISTRAL_API_URL", "").strip().rstrip("/")
+    if base:
+        return (base if base.endswith("/v1") else base + "/v1") + "/ocr"
+    return MISTRAL_OCR_URL
+
+
 def _mistral_document(doc: dict[str, Any]) -> dict[str, str]:
     """The ``document`` field of the request: a PDF as ``document_url``, a picture as ``image_url``.
 
@@ -902,7 +933,9 @@ def read_mistral_ocr(
     }
     try:
         with httpx.Client(timeout=240, transport=transport) as client:
-            r = client.post(MISTRAL_OCR_URL, headers={"Authorization": f"Bearer {key}"}, json=body)
+            r = client.post(
+                mistral_ocr_url(), headers={"Authorization": f"Bearer {key}"}, json=body
+            )
             r.raise_for_status()
             return "\n\n".join(p.get("markdown", "") for p in r.json().get("pages", []))
     except (httpx.HTTPError, ValueError, KeyError) as exc:

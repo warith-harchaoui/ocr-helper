@@ -151,6 +151,30 @@ def test_mistral_ocr_sends_the_pdf_inline():
     assert body["document"]["document_url"].startswith("data:application/pdf;base64,")
 
 
+def test_mistral_ocr_goes_where_the_caller_says(monkeypatch):
+    """A caller bound to a region (Mistral's EU endpoint) moves the request by environment."""
+    hosts = []
+
+    def server(request: httpx.Request) -> httpx.Response:
+        hosts.append(str(request.url))
+        return httpx.Response(200, json={"pages": [{"markdown": "a"}]})
+
+    doc = load_document(blank_pdf(1))
+    monkeypatch.delenv("MISTRAL_OCR_URL", raising=False)
+    monkeypatch.setenv("MISTRAL_API_URL", "https://api.eu.mistral.ai")
+    read_mistral_ocr(doc, api_key="k", transport=httpx.MockTransport(server))
+    monkeypatch.setenv("MISTRAL_OCR_URL", "https://ocr.example.test/v1/ocr")
+    read_mistral_ocr(doc, api_key="k", transport=httpx.MockTransport(server))
+    monkeypatch.delenv("MISTRAL_OCR_URL")
+    monkeypatch.delenv("MISTRAL_API_URL")
+    read_mistral_ocr(doc, api_key="k", transport=httpx.MockTransport(server))
+    assert hosts == [
+        "https://api.eu.mistral.ai/v1/ocr",
+        "https://ocr.example.test/v1/ocr",
+        "https://api.mistral.ai/v1/ocr",
+    ]
+
+
 # ---------------------------------------------------------------------------
 # The chain, on fake engines
 # ---------------------------------------------------------------------------

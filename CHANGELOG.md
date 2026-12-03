@@ -6,6 +6,10 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- The Mistral OCR request goes where the caller says: `MISTRAL_OCR_URL`, else `MISTRAL_API_URL` + `/v1/ocr` (for example Mistral's EU endpoint, `https://api.eu.mistral.ai`), else the default endpoint.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
