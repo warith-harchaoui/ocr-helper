@@ -64,4 +64,5 @@ The JSON result:
 | `NEMOTRON_PARSE_URL`, `NEMOTRON_PARSE_MODEL` | the vLLM server of Nemotron Parse (default `http://127.0.0.1:8000/v1`, `nvidia/NVIDIA-Nemotron-Parse-2.0`) |
 | `PADDLEOCR_VL_SERVER_URL`, `PADDLEOCR_VL_MODEL` | an MLX-VLM server for PaddleOCR-VL's VLM stage |
 | `MISTRAL_API_KEY`, `MISTRAL_OCR_MODEL` | Mistral OCR, only with `--cloud` |
+| `MISTRAL_OCR_URL`, `MISTRAL_API_URL` | where the Mistral OCR request goes: the full URL, else a base such as `https://api.eu.mistral.ai` plus `/v1/ocr` |
 | `OCR_HELPER_HOST`, `OCR_HELPER_PORT` | `ocr-helper-mcp` (default `127.0.0.1:8017`) |

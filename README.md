@@ -201,6 +201,8 @@ shared across the suite. Engine names stay as the wire spells them.
 | `PADDLEOCR_VL_MODEL` | `PaddlePaddle/PaddleOCR-VL-1.6` | the model that server runs |
 | `MISTRAL_API_KEY` | unset | read only when `cloud=True` |
 | `MISTRAL_OCR_MODEL` | `mistral-ocr-latest` | |
+| `MISTRAL_OCR_URL` | unset | the full URL of the OCR request; wins over `MISTRAL_API_URL` |
+| `MISTRAL_API_URL` | `https://api.mistral.ai` | the base, with or without `/v1`, to which `/v1/ocr` is added; `https://api.eu.mistral.ai` keeps documents in the EU |
 | `OCR_HELPER_HOST`, `OCR_HELPER_PORT` | `127.0.0.1`, `8017` | the HTTP + MCP server |
 
 ### Why not everything through Kreuzberg?

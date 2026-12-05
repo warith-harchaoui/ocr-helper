@@ -205,6 +205,8 @@ commun à la suite. Les noms de moteurs restent écrits comme sur le fil.
 | `PADDLEOCR_VL_MODEL` | `PaddlePaddle/PaddleOCR-VL-1.6` | le modèle que ce serveur fait tourner |
 | `MISTRAL_API_KEY` | non posée | lue seulement avec `cloud=True` |
 | `MISTRAL_OCR_MODEL` | `mistral-ocr-latest` | |
+| `MISTRAL_OCR_URL` | non posée | l'URL complète de la requête d'OCR ; l'emporte sur `MISTRAL_API_URL` |
+| `MISTRAL_API_URL` | `https://api.mistral.ai` | la base, avec ou sans `/v1`, à laquelle s'ajoute `/v1/ocr` ; `https://api.eu.mistral.ai` garde les documents dans l'Union européenne |
 | `OCR_HELPER_HOST`, `OCR_HELPER_PORT` | `127.0.0.1`, `8017` | le serveur HTTP + MCP |
 
 ### Pourquoi pas tout par Kreuzberg ?
