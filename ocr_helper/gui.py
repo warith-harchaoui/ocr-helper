@@ -54,9 +54,6 @@ Warith Harchaoui, Ph.D. — https://linkedin.com/in/warith-harchaoui/
 from __future__ import annotations
 
 import functools
-import html
-import json
-import re
 from pathlib import Path
 
 import os_helper as osh
@@ -88,18 +85,6 @@ def default_language() -> str:
     return _catalog().default_language
 
 
-# The language toggle is computed, not translated. Its three parts all mean
-# "the other language", which is data rather than copy.
-#
-#: Flag shown for a language — the flag of that language, not of the page.
-_FLAGS: dict[str, str] = {"fr": "🇫🇷", "en": "🇬🇧"}
-
-#: How each language names itself. Deliberately NOT translated: a French page
-#: offering English says "English version" in English, which is what a reader
-#: scanning for their own language actually looks for.
-_ENDONYMS: dict[str, str] = {"fr": "Version française", "en": "English version"}
-
-
 # The inline script's strings. The JS names are the contract between this
 # module and the script below; the English beside each one is the msgid.
 # Injected as JSON, which is the one encoding an apostrophe cannot break out
@@ -120,11 +105,6 @@ _JS_NAME_TO_SOURCE: dict[str, str] = {
     "copied": "Markdown copied.",
 }
 
-
-#: One ``{{_("…")}}`` site in the template. Non-greedy and newline-free, so a
-#: run of them on one line stays separate and an unterminated one is left
-#: alone rather than swallowing the rest of the page.
-_SOURCE_RE = re.compile(r'\{\{_\("(.*?)"\)\}\}')
 
 _GUI_TEMPLATE: str = r"""<!doctype html>
 <html lang="{{LANG}}" class="h-full">
@@ -405,34 +385,8 @@ def render_gui(lang: str = "") -> str:
     >>> render_gui("tlh") == render_gui(default_language())
     True
     """
-    cat = _catalog()
-    resolved = cat.resolve(lang)
-    translate = cat.translator_for(resolved).gettext
-
-    # The other language, for the toggle: the next one round, so the flag is a
-    # cycle rather than a dead end if a third catalogue ever lands.
-    languages = cat.languages
-    other = languages[(languages.index(resolved) + 1) % len(languages)]
-
-    def _render_source(match: re.Match[str]) -> str:
-        """Translate one ``{{_("…")}}`` site and escape it for HTML.
-
-        Escaping is not optional: these land in attributes (placeholder,
-        aria-label) as readily as in text nodes, and a French apostrophe in an
-        attribute would close it early.
-        """
-        return html.escape(translate(match.group(1)), quote=True)
-
-    page = _SOURCE_RE.sub(_render_source, _GUI_TEMPLATE)
-    page = page.replace("{{LANG}}", html.escape(resolved, quote=True))
-    page = page.replace("{{LANG_HREF}}", html.escape(f"/gui?lang={other}", quote=True))
-    page = page.replace("{{LANG_FLAG}}", _FLAGS.get(other, other.upper()))
-    page = page.replace("{{LANG_ARIA}}", html.escape(_ENDONYMS.get(other, other), quote=True))
-
-    # The script's strings go in as JSON rather than as substituted text: it is
-    # the encoding that cannot be broken out of by an apostrophe.
-    table = {name: translate(source) for name, source in _JS_NAME_TO_SOURCE.items()}
-    return page.replace("{{T_JSON}}", json.dumps(table, ensure_ascii=False))
+    # The shared body (markers, toggle, JSON table) lives in os-helper.
+    return _catalog().render_page(_GUI_TEMPLATE, _JS_NAME_TO_SOURCE, lang)
 
 
 def __getattr__(name: str) -> str:

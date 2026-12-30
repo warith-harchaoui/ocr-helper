@@ -40,6 +40,7 @@ import sys
 from pathlib import Path
 
 import click
+import os_helper as osh
 
 # The library functions — one source of truth, shared with the HTTP surface.
 from . import LOCAL_ENGINES, plan, read_document
@@ -61,9 +62,13 @@ from . import LOCAL_ENGINES, plan, read_document
 def cli(verbose: bool) -> None:
     """OCR Helper — read PDFs and pictures into Markdown with the best OCR this machine has."""
     # The entry point configures logging; the library only declares loggers.
-    logging.basicConfig(
+    # stderr, never stdout: stdout carries the Markdown or the JSON alone.
+    # ``live_stream`` follows a stream swapped after this call (a test runner).
+    osh.init_logging(
         level=logging.INFO if verbose else logging.WARNING,
-        format="%(levelname)s %(name)s: %(message)s",
+        stdout=False,
+        log_format="%(levelname)s %(name)s: %(message)s",
+        live_stream=True,
     )
 
 
@@ -176,6 +181,8 @@ def main() -> None:
     errors, ``--help``, an explicit ``sys.exit``) raises ``SystemExit``, a
     ``BaseException`` this does not catch, so it passes through untouched.
     """
+    # A redirected cp1252 console has no ⭐️ for the help's last line.
+    osh.console_never_refuses_a_character()
     try:
         cli(prog_name="ocr-helper")
     except Exception as err:  # noqa: BLE001 — last resort: see docstring

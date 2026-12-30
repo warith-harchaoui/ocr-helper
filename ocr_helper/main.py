@@ -64,7 +64,6 @@ import io
 import logging
 import os
 import re
-import tempfile
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -807,11 +806,12 @@ def read_paddleocr_vl(doc: dict[str, Any], server_url: str | None = None) -> str
     """
     server_url = server_url or os.environ.get("PADDLEOCR_VL_SERVER_URL") or None
     try:
+        import os_helper as osh
         from paddleocr import PaddleOCRVL
 
         # PaddleOCR reads paths, not bytes: the document goes through a private
         # temporary file that is gone when the block ends.
-        with tempfile.TemporaryDirectory(prefix="ocr-helper-") as tmp:
+        with osh.temporary_folder(prefix="ocr-helper-") as tmp:
             src = Path(tmp) / ("doc" + _SUFFIX[doc["mime"]])
             src.write_bytes(doc["data"])
             pipeline = PaddleOCRVL(**_paddleocr_vl_kwargs(server_url))

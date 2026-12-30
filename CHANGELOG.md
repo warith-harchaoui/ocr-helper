@@ -10,6 +10,12 @@ semantic versioning.
 
 - The Mistral OCR request goes where the caller says: `MISTRAL_OCR_URL`, else `MISTRAL_API_URL` + `/v1/ocr` (for example Mistral's EU endpoint, `https://api.eu.mistral.ai`), else the default endpoint.
 
+### Changed
+
+- `ocr-helper --help` prints on a Windows console redirected to cp1252, where the ⭐️ of its last line used to crash it. The fix is os-helper's `console_never_refuses_a_character()`.
+- The GUI page is drawn by os-helper's `Catalog.render_page`, identical to the byte in French, in English and in an unknown language. Logging goes through `osh.init_logging`, on stderr, with the same line format.
+- Dependencies keep a floor only (`os-helper>=4.3.0`, no `<5`), except `mcp<2`, which fastapi-mcp still needs.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
